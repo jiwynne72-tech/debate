@@ -1,0 +1,25 @@
+{
+  "name": "Ruler for a Day | JW English",
+  "short_name": "Big Debate",
+  "description": "Interactive English Speaking & Reading Lab: King or Queen for a Day & Agree to Disagree.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "debate.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "debate.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
