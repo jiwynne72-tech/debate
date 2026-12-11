@@ -90,11 +90,15 @@
 
             <!-- Controls Cluster: Difficulty Selector + Mode Switcher -->
             <div class="flex flex-wrap items-center justify-center md:justify-end gap-2 w-full md:w-auto">
-                <!-- Easy / Harder Level Selector -->
+                <!-- A1-A2 / Medium / Harder Level Selector -->
                 <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200" id="level-switcher" title="Switch English reading & vocabulary level">
-                    <button onclick="setDifficulty('easy')" id="btn-easy" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                    <button onclick="setDifficulty('a1a2')" id="btn-a1a2" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-sprout text-teal-600"></i>
+                        <span>A1–A2</span>
+                    </button>
+                    <button onclick="setDifficulty('medium')" id="btn-medium" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
                         <i class="fa-solid fa-seedling text-emerald-600"></i>
-                        <span>Easy</span>
+                        <span>Medium</span>
                     </button>
                     <button onclick="setDifficulty('harder')" id="btn-harder" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-800 text-white shadow-sm">
                         <i class="fa-solid fa-graduation-cap text-amber-400"></i>
@@ -437,11 +441,18 @@
             });
         }
 
-        // ==================== DATA: PART 1 (15 ROYAL SCENARIOS - EASY & HARDER) ====================
+        // ==================== DATA: PART 1 (15 ROYAL SCENARIOS - A1-A2, MEDIUM & HARDER) ====================
         const part1Data = [
             {
                 tag: "Urban & Transport",
-                easy: {
+                a1a2: {
+                    title: "Too Many Cars",
+                    reading: "Every morning, many cars stop in big traffic in the city. The air is bad and buses are slow. Taxi drivers and car owners do not want new rules.",
+                    question: "If you were King or Queen for a day, what would you do about the cars?",
+                    followup: "Would you make buses free or stop cars in the city?",
+                    vocab: ["cars", "traffic", "air", "buses", "rules"]
+                },
+                medium: {
                     title: "Too Many Cars in the City",
                     reading: "Every morning, two million people sit in terrible traffic in your capital city. The air is very dirty, ambulances get stuck on the roads, and people arrive late to work. However, taxi drivers, shop owners, and drivers from outside the city get angry whenever anyone talks about banning cars.",
                     question: "If you were King or Queen for a day, how would you fix the traffic problem without making people angry?",
@@ -458,7 +469,14 @@
             },
             {
                 tag: "Education Reform",
-                easy: {
+                a1a2: {
+                    title: "School Subjects",
+                    reading: "Students at school study many tests and old dates. They do not learn how to cook, save money, or use money well. Teachers are tired and parents like old tests.",
+                    question: "If you were King or Queen for a day, what new subject would you teach at school?",
+                    followup: "Why is this subject good for students?",
+                    vocab: ["students", "tests", "cook", "save money", "teachers"]
+                },
+                medium: {
                     title: "Old-Fashioned Schools",
                     reading: "Students in your country spend twelve years memorizing history dates and grammar rules. However, many finish school without knowing how to manage money, cook a healthy meal, or spot fake news online. Teachers feel tired and stressed, and parents worry that changing exams will hurt their children's futures.",
                     question: "If you could change schools for one day, which subject would you remove and what new subject would you add?",
@@ -475,7 +493,14 @@
             },
             {
                 tag: "Technology & AI",
-                easy: {
+                a1a2: {
+                    title: "Robots at Work",
+                    reading: "Smart robots can now do many jobs in factories and shops. They are fast and cheap. Big companies make a lot of money, but many people worry about their jobs.",
+                    question: "If you were King or Queen for a day, what rule would you make for robots?",
+                    followup: "Would you help workers or stop robots from doing some jobs?",
+                    vocab: ["robots", "jobs", "factories", "cheap", "worry"]
+                },
+                medium: {
                     title: "Robots Taking Jobs",
                     reading: "A big technology company in your country has built smart machines that can do 60% of factory, delivery, and office jobs much faster and cheaper than humans. Company bosses are making huge profits, while thousands of hard-working people are worried about losing their jobs.",
                     question: "If you were King or Queen today, what rules would you make for robots and AI to protect workers?",
@@ -492,7 +517,14 @@
             },
             {
                 tag: "Work & Leisure",
-                easy: {
+                a1a2: {
+                    title: "Too Much Work",
+                    reading: "Many people in the country work long hours and sleep very little. They are tired and stressed. They do not have enough time to rest or see their family.",
+                    question: "If you were King or Queen for a day, how would you help people rest more?",
+                    followup: "Would you give people shorter workdays or more holiday days?",
+                    vocab: ["work", "sleep", "tired", "rest", "family"]
+                },
+                medium: {
                     title: "Everyone Is Too Tired",
                     reading: "Royal doctors say that stress, poor sleep, and extreme tiredness are the biggest health problems in your kingdom. People check work emails late at night, rarely take real holidays, and feel bad when they sit down to relax.",
                     question: "If you could make one new royal law to help people rest and enjoy life, what would it be?",
@@ -509,7 +541,14 @@
             },
             {
                 tag: "Environment & Tourism",
-                easy: {
+                a1a2: {
+                    title: "Too Many Visitors by the Sea",
+                    reading: "A pretty town by the sea gets millions of visitors every year. Visitors bring money, but the town is crowded and houses are very expensive for local people.",
+                    question: "If you were King or Queen for a day, what would you do in this town?",
+                    followup: "Would you help local people or welcome fewer visitors?",
+                    vocab: ["sea", "visitors", "crowded", "expensive", "local"]
+                },
+                medium: {
                     title: "Too Many Tourists by the Sea",
                     reading: "Your kingdom's most famous seaside city gets fifteen million visitors every year. Tourism brings a lot of money, but giant ships are damaging the old buildings, local people cannot pay the high rents, and traditional bakeries are closing to become souvenir shops.",
                     question: "If you were ruler for a day, how would you save this beautiful city from too many tourists?",
@@ -526,7 +565,14 @@
             },
             {
                 tag: "Justice & Law",
-                easy: {
+                a1a2: {
+                    title: "Small Crimes and Prison",
+                    reading: "Prisons are full. Many people in prison took food or small things because they had no money. Prison costs a lot of money and does not help people start a good new life.",
+                    question: "If you were King or Queen for a day, what punishment would you give for small crimes?",
+                    followup: "How can you help people get a job and stay out of trouble?",
+                    vocab: ["prisons", "food", "money", "punishment", "job"]
+                },
+                medium: {
                     title: "Full Prisons",
                     reading: "Your royal prisons are completely full. Most prisoners are not violent; they stole food or small amounts of money because they were poor. Keeping someone in prison costs more money than paying for university, and most prisoners break the law again after they leave.",
                     question: "If you were in charge of justice for a day, how would you punish and help people who break the law?",
@@ -543,7 +589,14 @@
             },
             {
                 tag: "Public Health",
-                easy: {
+                a1a2: {
+                    title: "Fast Food and Fruit",
+                    reading: "Hamburgers, sweets, and sweet drinks are cheap in the shops. Fresh fruit and vegetables cost more. Many people get sick, and big food companies want to sell cheap food.",
+                    question: "If you were King or Queen for a day, how would you help people eat healthier food?",
+                    followup: "Would you make fruit cheaper or put a higher price on sweets?",
+                    vocab: ["sweets", "fresh fruit", "vegetables", "sick", "cheap"]
+                },
+                medium: {
                     title: "Cheap Junk Food",
                     reading: "Fast food, sweets, and fizzy drinks are much cheaper than fresh fruit and vegetables in your shops. Hospitals are full of sick people, but food companies say adults should be free to eat whatever they want.",
                     question: "If you were King or Queen for a day, would you make junk food more expensive, make fruit cheaper, or do nothing?",
@@ -560,7 +613,14 @@
             },
             {
                 tag: "Media & Free Speech",
-                easy: {
+                a1a2: {
+                    title: "False Stories Online",
+                    reading: "Every day, people read false stories on their phones. Some people believe the lies and do not trust good news or doctors.",
+                    question: "If you were King or Queen for a day, what would you do about false stories online?",
+                    followup: "How can people know what is true?",
+                    vocab: ["false stories", "phones", "believe", "lies", "trust"]
+                },
+                medium: {
                     title: "Fake News Everywhere",
                     reading: "Websites and social media spread shocking lies every day because angry clicks make money. Honest newspapers are closing down, and people no longer trust doctors, scientists, or judges—even during serious emergencies.",
                     question: "If you were King or Queen for a day, how would you stop fake news without taking away people's freedom to speak?",
@@ -577,7 +637,14 @@
             },
             {
                 tag: "Housing Crisis",
-                easy: {
+                a1a2: {
+                    title: "High House Prices",
+                    reading: "Houses and flats in the city are very expensive. Teachers, nurses, and young people cannot find a cheap place to live near their work.",
+                    question: "If you were King or Queen for a day, how would you help people find a home?",
+                    followup: "Would you build new houses or lower the price of rent?",
+                    vocab: ["houses", "flats", "expensive", "live", "rent"]
+                },
+                medium: {
                     title: "Nowhere Affordable to Live",
                     reading: "Rich investors and holiday websites have bought half the apartments in your cities. Nurses, teachers, and young families must travel two hours to work every day because city homes are far too expensive.",
                     question: "If you could sign one royal rule about houses tonight, what would you do?",
@@ -594,7 +661,14 @@
             },
             {
                 tag: "Culture & Language",
-                easy: {
+                a1a2: {
+                    title: "Old Songs and Local Words",
+                    reading: "Young people watch videos in English and use the same words everywhere. Old local songs, food, and stories from small villages are disappearing.",
+                    question: "If you were King or Queen for a day, how would you keep old local traditions alive?",
+                    followup: "Do you like old traditions or new modern things more?",
+                    vocab: ["young people", "videos", "songs", "villages", "traditions"]
+                },
+                medium: {
                     title: "Disappearing Local Traditions",
                     reading: "Because of global TV and the internet, young people in your country all use the same slang, eat the same imported snacks, and have forgotten their local dialects, folk songs, and village festivals.",
                     question: "If you were King or Queen for a day, would you try to save old local traditions or let culture change naturally?",
@@ -611,7 +685,14 @@
             },
             {
                 tag: "Energy & Climate",
-                easy: {
+                a1a2: {
+                    title: "Cold Winter and Energy",
+                    reading: "It is very cold in winter and heating is expensive. Coal gives cheap heat now, but wind and sun are cleaner for the Earth.",
+                    question: "If you were King or Queen in winter, how would you keep homes warm?",
+                    followup: "Would you use cheap energy now or clean energy for the future?",
+                    vocab: ["cold", "winter", "heating", "warm", "clean"]
+                },
+                medium: {
                     title: "Cold Winter, Expensive Energy",
                     reading: "A freezing winter has arrived and energy prices are three times higher than normal. Your advisors give you two choices: open dirty coal mines to give people cheap heat right now, or save electricity while building clean wind and solar power for the future.",
                     question: "If you sat on the throne this winter, how would you keep homes warm without hurting the planet?",
@@ -628,7 +709,14 @@
             },
             {
                 tag: "Civic Duty",
-                easy: {
+                a1a2: {
+                    title: "Nobody Votes",
+                    reading: "Many people do not vote when there is an election. Later, they say the leaders and roads are bad, but they did not vote.",
+                    question: "If you were King or Queen for a day, how would you make people want to vote?",
+                    followup: "Would you give a small prize to voters?",
+                    vocab: ["vote", "election", "leaders", "roads", "prize"]
+                },
+                medium: {
                     title: "Nobody Votes Anymore",
                     reading: "Less than 35% of people vote in your country's elections. People complain every day about bad roads, poor schools, and dishonest leaders, yet almost nobody goes to town meetings or votes on election day.",
                     question: "If you were King or Queen for a day, how would you get people to care and vote again?",
@@ -645,7 +733,14 @@
             },
             {
                 tag: "Royal Treasury",
-                easy: {
+                a1a2: {
+                    title: "A Lot of Gold",
+                    reading: "Workers find a lot of gold under a mountain. Now the country has billions of gold coins to spend.",
+                    question: "If you were King or Queen for a day, how would you spend the gold?",
+                    followup: "Would you build schools and hospitals or give money to people?",
+                    vocab: ["gold", "mountain", "coins", "spend", "hospitals"]
+                },
+                medium: {
                     title: "A Mountain of Gold",
                     reading: "Royal builders have found rare, valuable minerals under an empty mountain. This discovery will bring ten billion gold coins into the royal bank over the next ten years—a huge, unexpected gift for your country.",
                     question: "If you controlled this money for one day, how would you spend or share it?",
@@ -662,7 +757,14 @@
             },
             {
                 tag: "Animal Welfare & Food",
-                easy: {
+                a1a2: {
+                    title: "Farm Animals and Cheap Food",
+                    reading: "Big farms make cheap meat and milk for families. However, some animals do not have much space and rivers get dirty.",
+                    question: "If you were King or Queen for a day, how would you help farm animals?",
+                    followup: "How can food stay good and not too expensive?",
+                    vocab: ["farms", "meat", "milk", "animals", "space"]
+                },
+                medium: {
                     title: "Cheap Meat vs. Kindness to Animals",
                     reading: "Giant factory farms in your country produce cheap meat and milk for millions of families. However, inspectors say the animals live in terrible, crowded conditions and farm waste is polluting the rivers.",
                     question: "If you were King or Queen for a day, how would you protect animals without making food too expensive for poor families?",
@@ -679,7 +781,14 @@
             },
             {
                 tag: "Generational Divide",
-                easy: {
+                a1a2: {
+                    title: "Old People and Pensions",
+                    reading: "People live to be ninety years old now, and there are fewer babies. Fewer young workers pay taxes for old people's pensions.",
+                    question: "If you were King or Queen for a day, how would you pay for pensions?",
+                    followup: "Should people retire later or should young families get help?",
+                    vocab: ["live", "babies", "workers", "taxes", "pensions"]
+                },
+                medium: {
                     title: "More Old People, Fewer Young Workers",
                     reading: "Thanks to great doctors, people in your kingdom are living past ninety years old. However, families are having fewer babies, so there are not enough young workers paying taxes to pay for everyone's pensions.",
                     question: "If you had to solve this problem before tonight, what new rule would you make?",
@@ -696,11 +805,17 @@
             }
         ];
 
-        // ==================== DATA: PART 2 (12 PROVOCATIVE TOPICS - EASY & HARDER) ====================
+        // ==================== DATA: PART 2 (12 PROVOCATIVE TOPICS - A1-A2, MEDIUM & HARDER) ====================
         const part2Data = [
             {
                 tag: "Work & Success",
-                easy: {
+                a1a2: {
+                    title: "Luck Is More Important Than Hard Work",
+                    text: "Many people say 'work hard and you will be rich.' This is not always true. Good luck, a rich family, and being in the right place often help more than hard work.",
+                    forCase: "Good luck and rich parents help many people get good jobs and money.",
+                    againstCase: "Working hard and learning new skills helps people do well every day."
+                },
+                medium: {
                     title: "Luck Matters More Than Hard Work",
                     text: "People love the nice story that anyone can become rich just by working hard. In truth, where you were born, who your parents know, and being in the right place at the right time matter much more than talent or effort. Calling billionaires 'self-made' just lets lucky people feel superior to poor people.",
                     forCase: "Being born in a rich country or family gives people a huge head start that hard work alone cannot beat.",
@@ -715,7 +830,13 @@
             },
             {
                 tag: "Technology & Childhood",
-                easy: {
+                a1a2: {
+                    title: "No Smartphones for Young Teens",
+                    text: "Young teenagers spend hours on their phones. They sleep less and cannot focus at school. Maybe young teens should not have smartphones until they are 16.",
+                    forCase: "Young teens sleep better and play outside more without a smartphone.",
+                    againstCase: "Phones help teenagers talk to friends and learn things at school."
+                },
+                medium: {
                     title: "No Smartphones Before Age 16",
                     text: "Giving a twelve-year-old a smartphone with full internet is like giving them cigarettes and whisky. We are doing a dangerous experiment on young people's sleep, focus, and mental health—and tired parents find it too easy to say yes.",
                     forCase: "Teen stress and poor sleep went up when smartphones arrived; simple phones for calls and texts are much safer.",
@@ -730,7 +851,13 @@
             },
             {
                 tag: "Culture & Travel",
-                easy: {
+                a1a2: {
+                    title: "Too Many Tourists",
+                    text: "In famous places, there are millions of tourists every day. Streets are noisy, prices go up, and local people cannot find a quiet place.",
+                    forCase: "Too many tourists make towns crowded and expensive for people who live there.",
+                    againstCase: "Tourists bring money, jobs, and fun to towns and cities."
+                },
+                medium: {
                     title: "Mass Tourism Is Ruining Famous Places",
                     text: "Most travel today is not about learning new cultures—it is just ticking boxes to post photos on social media. Millions of tourists fly across the world to stand in the same lines, take the exact same selfie, and turn real neighbourhoods into fake theme parks.",
                     forCase: "Too many tourists push up rent prices, damage nature, and replace local shops with souvenir stalls.",
@@ -745,7 +872,13 @@
             },
             {
                 tag: "Education & Jobs",
-                easy: {
+                a1a2: {
+                    title: "University Is Too Expensive",
+                    text: "University costs a lot of money and takes years. Many young people learn more by doing a real job and getting practical experience.",
+                    forCase: "Working and learning on the job saves money and teaches real skills.",
+                    againstCase: "University helps you study a big subject deeply and get good opportunities."
+                },
+                medium: {
                     title: "University Degrees Cost Too Much and Teach Too Little",
                     text: "Except for doctors, lawyers, and engineers, a four-year university degree mostly proves that you can sit in class and pay high fees. Companies use degrees as an easy filter, forcing young people into debt to study theory they forget six months after starting work.",
                     forCase: "Hands-on training and work experience show real skills faster and without huge student loans.",
@@ -760,7 +893,13 @@
             },
             {
                 tag: "Social Etiquette",
-                easy: {
+                a1a2: {
+                    title: "Polite Words Are Better Than Rude Truth",
+                    text: "Sometimes people say 'I am always honest!' and then they say something unkind. Polite words help friends and family stay happy.",
+                    forCase: "Kind words are friendly and do not hurt people's feelings.",
+                    againstCase: "Sometimes people need the true answer so they can fix a problem."
+                },
+                medium: {
                     title: "Polite White Lies Are Better Than 'Brutal Honesty'",
                     text: "People who call themselves 'brutally honest' usually enjoy being rude more than being truthful. Small polite lies and knowing when to stay quiet are not fake—they are the friendly habits that stop families, friends, and coworkers from fighting all the time.",
                     forCase: "Being kind means thinking about how our words hurt others; harsh comments rarely help anyone improve.",
@@ -775,7 +914,13 @@
             },
             {
                 tag: "Environment",
-                easy: {
+                a1a2: {
+                    title: "Big Factories Make More Pollution",
+                    text: "People wash plastic at home, which is good, but huge factories and oil companies make much more pollution. Governments must make big rules for factories.",
+                    forCase: "Big companies make a lot of waste, so rules for companies are very important.",
+                    againstCase: "Recycling at home is easy and helps keep our streets and bins clean."
+                },
+                medium: {
                     title: "Washing Yoghurt Pots Will Not Save the Earth",
                     text: "Spending twenty minutes washing plastic pots and sorting rubbish makes ordinary people feel good, but it barely helps the planet. Big oil and plastic companies invented 'personal recycling' to blame normal shoppers so governments wouldn't punish big factories.",
                     forCase: "A small number of giant companies create most pollution and plastic; strict laws on industry matter most.",
@@ -790,7 +935,13 @@
             },
             {
                 tag: "Modern Romance",
-                easy: {
+                a1a2: {
+                    title: "Dating Apps Change How We Meet",
+                    text: "On dating apps, people look at photos fast and choose in one second. Some people think meeting in real life is much better.",
+                    forCase: "Meeting in real life helps people talk and know each other better.",
+                    againstCase: "Apps help busy people meet new people they do not see at work."
+                },
+                medium: {
                     title: "Dating Apps Have Damaged Modern Love",
                     text: "Turning people into photos that you swipe left or right in half a second trains us to treat partners like shoes in an online shop. Thinking there are thousands of better choices makes people afraid to commit and blind to real-life chemistry.",
                     forCase: "Too many choices make people picky, impatient, and quick to disappear instead of building real trust.",
@@ -805,7 +956,13 @@
             },
             {
                 tag: "Art & Morality",
-                easy: {
+                a1a2: {
+                    title: "Good Music or Art from Bad People",
+                    text: "A song or a movie can be very good, even if the artist is not a nice person. Should we still enjoy the song or movie?",
+                    forCase: "A song is just music; we can like the music without liking the person.",
+                    againstCase: "If someone is bad, we should not give them our money or attention."
+                },
+                medium: {
                     title: "Enjoy the Art, Even If the Artist Was Bad",
                     text: "If we stop reading books, watching movies, or listening to songs made by selfish or cruel people, our museums and libraries will be almost empty. Great art often comes from difficult people, and judging old masterpieces by today's rules makes our culture poorer.",
                     forCase: "Once a song or painting is finished, we can admire its beauty without approving of the artist's bad behaviour.",
@@ -820,7 +977,13 @@
             },
             {
                 tag: "Democracy & Voting",
-                easy: {
+                a1a2: {
+                    title: "Should Voters Know the News?",
+                    text: "When people vote, they choose leaders for the country. Some people think voters should read the news first so they make good choices.",
+                    forCase: "Knowing basic facts helps people vote for good leaders.",
+                    againstCase: "Every adult must have the right to vote, with no test."
+                },
+                medium: {
                     title: "Voters Should Pass a Short News Quiz First",
                     text: "You cannot drive a car or cut hair for money without passing a test, yet people who cannot name their prime minister or find their country on a map can still vote on national laws. Uninformed voting hurts the whole country.",
                     forCase: "When voters know the basic facts, politicians have to offer serious plans instead of empty slogans.",
@@ -835,7 +998,13 @@
             },
             {
                 tag: "Money & Happiness",
-                easy: {
+                a1a2: {
+                    title: "Money and Happiness",
+                    text: "Money cannot buy love, but money helps pay for food, a warm home, and the doctor. Having enough money makes life less stressful.",
+                    forCase: "Money helps you pay bills, stay healthy, and feel safe.",
+                    againstCase: "Friends, health, and free time make people happy more than money."
+                },
+                medium: {
                     title: "Money Really Does Buy Happiness",
                     text: "The saying 'money can't buy happiness' was clearly invented by rich people so poor workers wouldn't ask for higher pay. Having enough money buys peace of mind, good doctors, safe streets, free time, and freedom from constant worry—which is what real happiness looks like.",
                     forCase: "Not worrying about bills or rent reduces stress and gives families safety, health, and freedom.",
@@ -850,7 +1019,13 @@
             },
             {
                 tag: "Language & Identity",
-                easy: {
+                a1a2: {
+                    title: "English Everywhere",
+                    text: "People use English in movies, music, and at work all over the world. Some people worry that local languages are used less.",
+                    forCase: "Local languages are part of our history and culture.",
+                    againstCase: "English helps people from different countries talk and work together."
+                },
+                medium: {
                     title: "Global English Is Weakening Local Languages",
                     text: "When universities, scientists, and big businesses only use English, local languages slowly lose the words needed for modern life. Every language has its own special way of seeing the world—so when smaller languages disappear, humans lose unique ways of thinking.",
                     forCase: "Keeping local languages strong protects history, poetry, and unique ways of expressing feelings.",
@@ -865,7 +1040,13 @@
             },
             {
                 tag: "Privacy & Security",
-                easy: {
+                a1a2: {
+                    title: "Free Apps and Our Information",
+                    text: "Many apps on our phones are free, but they collect our location and data. Many people click 'yes' fast because the app is useful.",
+                    forCase: "People like free, easy apps and do not think about their data.",
+                    againstCase: "We need apps for travel, banking, and work, so we have few choices."
+                },
+                medium: {
                     title: "We Sold Our Privacy for Free Apps",
                     text: "People say they are angry when governments or tech companies watch them online, yet they gladly give away their location, photos, and private habits to free apps just to watch cat videos and order pizza faster. Nobody stole our privacy; we traded it for convenience.",
                     forCase: "Most people click 'Accept All' without reading because free apps and fast delivery feel worth it.",
@@ -887,7 +1068,7 @@
         let p2Index = 0;
         let p1NotesStore = {};
         let currentPart = 1;
-        let currentDifficulty = 'harder'; // 'easy' or 'harder'
+        let currentDifficulty = 'harder'; // 'a1a2', 'medium', or 'harder'
 
         // Timer state
         let timerSeconds = 120;
@@ -922,32 +1103,42 @@
         }
 
         function updateDifficultyUI() {
-            const btnEasy = document.getElementById('btn-easy');
+            const btnA1A2 = document.getElementById('btn-a1a2');
+            const btnMedium = document.getElementById('btn-medium');
             const btnHarder = document.getElementById('btn-harder');
             const isDark = currentPart === 2;
 
-            if (currentDifficulty === 'easy') {
-                btnEasy.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm";
-                btnHarder.className = isDark
-                    ? "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white"
-                    : "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+            const inactiveClass = isDark
+                ? "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white"
+                : "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+
+            btnA1A2.className = inactiveClass;
+            btnMedium.className = inactiveClass;
+            btnHarder.className = inactiveClass;
+
+            if (currentDifficulty === 'a1a2') {
+                btnA1A2.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-teal-600 text-white shadow-sm";
+            } else if (currentDifficulty === 'medium') {
+                btnMedium.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm";
             } else {
                 btnHarder.className = isDark
                     ? "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow-sm"
                     : "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-slate-800 text-white shadow-sm";
-                btnEasy.className = isDark
-                    ? "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white"
-                    : "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
             }
 
             // Update card level badges
             const p1Badge = document.getElementById('p1-level-badge');
             const p2Badge = document.getElementById('p2-level-badge');
 
-            if (currentDifficulty === 'easy') {
-                p1Badge.textContent = "Easy Level";
+            if (currentDifficulty === 'a1a2') {
+                p1Badge.textContent = "A1–A2 Level";
+                p1Badge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 border border-teal-200";
+                p2Badge.textContent = "A1–A2 Level";
+                p2Badge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-teal-950 text-teal-300 border border-teal-700/60";
+            } else if (currentDifficulty === 'medium') {
+                p1Badge.textContent = "Medium Level";
                 p1Badge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200";
-                p2Badge.textContent = "Easy Level";
+                p2Badge.textContent = "Medium Level";
                 p2Badge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700/60";
             } else {
                 p1Badge.textContent = "Harder Level";
@@ -958,7 +1149,13 @@
 
             // Update speaking starters & debate phrases to match difficulty
             const p1Starters = document.getElementById('p1-starters');
-            if (currentDifficulty === 'easy') {
+            if (currentDifficulty === 'a1a2') {
+                p1Starters.innerHTML = `
+                    <li>• "If I were King or Queen, I would..."</li>
+                    <li>• "I want to help people because..."</li>
+                    <li>• "I would not... I would..."</li>
+                `;
+            } else if (currentDifficulty === 'medium') {
                 p1Starters.innerHTML = `
                     <li>• "If I were King/Queen, I would..."</li>
                     <li>• "First, I would change... because..."</li>
@@ -973,7 +1170,14 @@
             }
 
             const p2Phrases = document.getElementById('p2-phrases');
-            if (currentDifficulty === 'easy') {
+            if (currentDifficulty === 'a1a2') {
+                p2Phrases.innerHTML = `
+                    <div>• "I agree because..."</div>
+                    <div>• "I don't agree because..."</div>
+                    <div>• "I think... is good/bad because..."</div>
+                    <div>• "Sometimes yes, sometimes no."</div>
+                `;
+            } else if (currentDifficulty === 'medium') {
                 p2Phrases.innerHTML = `
                     <div>• "I agree with this idea because..."</div>
                     <div>• "I see your point, but I think..."</div>
@@ -1167,7 +1371,7 @@
 
             const utterance = new SpeechSynthesisUtterance(textToRead);
             utterance.lang = 'en-GB';
-            utterance.rate = currentDifficulty === 'easy' ? 0.88 : 0.96;
+            utterance.rate = currentDifficulty === 'a1a2' ? 0.82 : (currentDifficulty === 'medium' ? 0.88 : 0.96);
             window.speechSynthesis.speak(utterance);
         }
 
@@ -1181,7 +1385,15 @@
 
             const fb = document.getElementById('stance-feedback');
             fb.classList.remove('hidden');
-            if (currentDifficulty === 'easy') {
+            if (currentDifficulty === 'a1a2') {
+                if (stance === 'agree') {
+                    fb.textContent = "Speaking Goal: Say one or two simple reasons why you agree.";
+                } else if (stance === 'disagree') {
+                    fb.textContent = "Speaking Goal: Say one or two simple reasons why you do not agree.";
+                } else {
+                    fb.textContent = "Speaking Goal: Say when it is yes and when it is no.";
+                }
+            } else if (currentDifficulty === 'medium') {
                 if (stance === 'agree') {
                     fb.textContent = "Speaking Goal: Give two clear reasons why you agree and one real-life example.";
                 } else if (stance === 'disagree') {
@@ -1201,14 +1413,14 @@
         }
 
         function assignDevilsAdvocate() {
-            const roles = currentDifficulty === 'easy'
+            const roles = currentDifficulty === 'harder'
                 ? [
-                    { stance: 'agree', msg: "🎭 Role Challenge: Argue IN FAVOUR of this idea for 60 seconds—even if you don't agree!" },
-                    { stance: 'disagree', msg: "🎭 Role Challenge: Argue AGAINST this idea for 60 seconds—even if you agree!" }
-                ]
-                : [
                     { stance: 'agree', msg: "🎭 Devil's Advocate Role Assigned: You MUST argue IN FAVOUR of this statement for 60 seconds—even if you hate it!" },
                     { stance: 'disagree', msg: "🎭 Devil's Advocate Role Assigned: You MUST argue AGAINST this statement for 60 seconds—even if you secretly agree!" }
+                ]
+                : [
+                    { stance: 'agree', msg: "🎭 Role Challenge: Argue IN FAVOUR of this idea for 60 seconds—even if you don't agree!" },
+                    { stance: 'disagree', msg: "🎭 Role Challenge: Argue AGAINST this idea for 60 seconds—even if you agree!" }
                 ];
             const pick = roles[Math.floor(Math.random() * roles.length)];
             setStance(pick.stance);
